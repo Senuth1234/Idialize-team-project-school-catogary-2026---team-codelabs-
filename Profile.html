@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Achievements</title>
+    <link rel="stylesheet" href="Profile.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Top Section -->
+    <div class="top-bar">
+
+        <div class="wallet-card">
+            <div class="coin">$</div>
+            <div>
+                <span class="label">Coins</span>
+                <h2 id="coinAmount">2000</h2>
+            </div>
+        </div>
+
+        <div class="profile-card">
+            <div class="streak-circle">
+                <span>4</span>
+                <small>Day</small>
+                <h5>streak</h5>
+            </div>
+
+            <div class="profile-middle">
+                <div class="player-meta">
+                    <div class="username">John Wick</div>
+                    <div class="level-display">Level 10</div>
+                </div>
+                <div class="xp-bar">
+                    <div class="xp-fill"></div>
+                </div>
+                <div class="xp-values">12,500 XP / 25,000 XP</div>
+            </div>
+
+            <!-- Pixel Art Avatar Profile Box -->
+            <div class="avatar-box" id="small-avatar-container" onclick="toggleCustomizer()" title="Customize Character">
+                <div class="pixel-human">
+
+                    <div class="hair"></div>
+
+                         <div class="head">
+    <div class="eye left"></div>
+    <div class="eye right"></div>
+
+    <div class="glasses">
+        <div class="glass left"></div>
+        <div class="bridge"></div>
+        <div class="glass right"></div>
+    </div>
+
+    <div class="mouth"></div>
+</div>
+
+                         <div class="body">
+                             <div class="arm left-arm"></div>
+                             <div class="arm right-arm"></div>
+                         </div>
+ 
+                        <div class="legs">
+                         <div class="leg left-leg">
+                            <div class="shoe left-shoe"></div>
+                         </div>
+
+                         <div class="leg right-leg">
+                            <div class="shoe right-shoe"></div>
+                         </div>
+
+                       </div>
+
+                    </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Character Customization Dropdown Panel -->
+    <div id="customizer-panel" class="customizer-panel" style="display: none;">
+        <!-- Category Tabs -->
+        <div class="custom-tabs">
+
+<button class="custom-tab active"
+onclick="switchCategory(event,'tops')">
+    Tops
+</button>
+
+<button class="custom-tab"
+onclick="switchCategory(event,'pants')">
+    Pants
+</button>
+
+<button class="custom-tab"
+onclick="switchCategory(event,'glasses')">
+    Glasses
+</button>
+
+<button class="custom-tab"
+onclick="switchCategory(event,'hair')">
+    Hair
+</button>
+
+<button class="custom-tab"
+onclick="switchCategory(event,'shoes')">
+    Shoes
+</button>
+
+</div>
+        <div class="custom-body">
+            <!-- Left Character Preview Container -->
+            <div class="preview-area">
+                <div class="character-preview" id="preview-avatar-container">
+                    <div class="pixel-human large"><div class="hair"></div>
+
+    <div class="head">
+
+    <div class="glasses">
+    <div class="glass left"></div>
+    <div class="bridge"></div>
+    <div class="glass right"></div>
+</div>
+    <div class="eye left"></div>
+    <div class="eye right"></div>
+
+    <div class="mouth"></div>
+
+</div>
+
+    <div class="body">
+       <div class="arm left-arm">
+    <div class="hand"></div>
+</div>
+
+<div class="arm right-arm">
+    <div class="hand"></div>
+</div> 
+    </div>
+
+    <div class="legs">
+
+    <div class="leg left-leg">
+        <div class="shoe left-shoe"></div>
+    </div>
+
+    <div class="leg right-leg">
+        <div class="shoe right-shoe"></div>
+    </div>
+
+</div>
+
+</div>
+                </div>
+                <span class="preview-label">Character Preview</span>
+            </div>
+
+            <!-- Right Items Grid -->
+            <div class="items-grid">
+                
+                <!-- HATS -->
+                <div id="cat-hair" class="category-group" style="display:none;">
+
+    <div class="clothing-item"
+     onclick="buyItem(this,0,'hair','#B97A57')">
+        <div class="hair-icon brown"></div>
+        <span class="price">Owned</span>
+    </div>
+    <div class="clothing-item"
+     onclick="buyItem(this,150,'hair','#000000')">
+        <div class="hair-icon black"></div>
+        <span class="price">150 🪙</span>
+    </div>
+
+    <div class="clothing-item"
+     onclick="buyItem(this,350,'hair','#FBC02D')">
+        <div class="hair-icon blonde"></div>
+        <span class="price">350 🪙</span>
+    </div>
+
+    <div class="clothing-item"
+     onclick="buyItem(this,150,'hair','#ED1C24')">
+        <div class="hair-icon red"></div>
+        <span class="price">150 🪙</span>   
+         </div>
+
+</div>
+
+                <!-- GLASSES -->
+               <div id="cat-glasses" class="category-group" style="display:none;">
+
+    <!-- None -->
+    <div class="clothing-item owned"
+         onclick="removeGlasses()">
+        <div class="none">None</div>
+        <span class="price owned">✔ Owned</span>
+    </div>
+
+    <!-- Round -->
+    <div class="clothing-item"
+         onclick="buyItem(this,200,'glasses','round')">
+        <div class="glasses-icon round"></div>
+        <span class="price">200 🪙</span>
+    </div>
+
+    <!-- Square -->
+    <div class="clothing-item"
+         onclick="buyItem(this,300,'glasses','square')">
+        <div class="glasses-icon square"></div>
+        <span class="price">300 🪙</span>
+    </div>
+
+    <!-- Sunglasses -->
+    <div class="clothing-item"
+         onclick="buyItem(this,150,'glasses','sunglasses')">
+        <div class="glasses-icon sunglasses"></div>
+        <span class="price">150 🪙</span>
+    </div>
+
+</div> 
+
+
+                <!-- PANTS -->
+                <div id="cat-pants" class="category-group" style="display:none;">
+
+    <div class="clothing-item"
+     onclick="buyItem(this,0,'pants','#00A2E8')">
+        <div class="pants blue"></div>
+        <span class="price">Owned</span>
+    </div>
+
+    <div class="clothing-item"
+     onclick="buyItem(this,250,'pants','#000000')">
+        <div class="pants black"></div>
+        <span class="price">250 🪙</span>
+    </div>
+
+    <div class="clothing-item"
+     onclick="buyItem(this,300,'pants','#7F7F7F')">
+        <div class="pants gray"></div>
+        <span class="price">300 🪙</span>
+    </div>
+
+    <div class="clothing-item"
+     onclick="buyItem(this,350,'pants','#B97A57')">
+        <div class="pants brown"></div>
+        <span class="price">350 🪙</span>
+    </div>
+
+</div>
+
+                <!-- TOP -->
+                <div id="cat-tops" class="category-group" style="display:grid;">
+
+  <div class="clothing-item"
+     onclick="buyItem(this,0,'top','#22B14C')">
+        <div class="shirt green"></div>
+        <span class="price">Owned</span>
+    </div>
+    
+
+    <div class="clothing-item"
+     onclick="buyItem(this,250,'top','#1E88E5')">
+        <div class="shirt blue"></div>
+        <span class="price">250 🪙</span>
+    </div>
+
+    <div class="clothing-item"
+     onclick="buyItem(this,300,'top','#E53935')">
+        <div class="shirt red"></div>
+        <span class="price">300 🪙</span>
+    </div>
+
+    <div class="clothing-item"
+     onclick="buyItem(this,100,'top','#000000')">
+        <div class="shirt black"></div>
+        <span class="price">100 🪙</span>
+    </div>
+
+</div>
+
+                <!-- SHOES -->
+                <div id="cat-shoes" class="category-group" style="display:none;">
+
+    <div class="clothing-item"
+     onclick="buyItem(this,0,'shoes','#000000')">
+        <div class="shoes black"></div>
+        <span class="price">Owned</span>
+    </div>
+
+    <div class="clothing-item"
+     onclick="buyItem(this,200,'shoes','#B9AEA4')">
+        <div class="shoes white"></div>
+        <span class="price">200 🪙</span>
+    </div>
+
+    <div class="clothing-item"
+     onclick="buyItem(this,100,'shoes','#ED1C24')">
+        <div class="shoes red"></div>
+        <span class="price">100 🪙</span>
+    </div>
+
+    <div class="clothing-item"
+     onclick="buyItem(this,100,'shoes','#22B14C')">
+        <div class="shoes green"></div>
+        <span class="price">100 🪙</span>
+    </div>
+
+</div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabs & Achievement Content -->
+    <div class="tabs">
+        <button class="tab achievement active" id="achievementTab" onclick="showAchievements()">Achievements</button>
+        <button class="tab milestone" id="milestoneTab" onclick="showMilestones()">Milestones</button>
+    </div>
+
+    <!-- ACHIEVEMENTS -->
+    <div id="achievements">
+        <div class="cards-grid">
+            <div class="achievement-card completed">
+                <div class="card-content">
+                    <h3>Spend less than Rs.200 in a day</h3>
+                    <p>Completed today</p>
+                </div>
+                <div class="status success">✓</div>
+            </div>
+
+            <div class="achievement-card">
+                <div class="card-content">
+                    <h3>Stay within your budget for 30 days</h3>
+                    <p>Current streak: 4 days</p>
+                    <div class="mini-progress">
+                        <div class="mini-fill" style="width:20%;"></div>
+                    </div>
+                </div>
+                <div class="action-group">
+                    <span class="reward cash">+$500</span>
+                </div>
+            </div>
+
+            <div class="achievement-card">
+                <div class="card-content">
+                    <h3>Save Rs.10,000</h3>
+                    <p>Save consistently to unlock this reward</p>
+                    <div class="mini-progress">
+                        <div class="mini-fill" style="width:50%;"></div>
+                    </div>
+                </div>
+                <div class="action-group">
+                    <span class="reward cash">+$500</span>
+                </div>
+            </div>
+
+            <div class="achievement-card completed blue">
+                <div class="card-content">
+                    <h3>Spend less than Rs.500 in a day</h3>
+                    <p>Completed today</p>
+                </div>
+                <div class="status success">✓</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MILESTONES -->
+    <div id="milestones" style="display:none;">
+        <div class="cards-grid">
+            <div class="achievement-card">
+                <div class="card-content">
+                    <h3>Save Rs.200,000</h3>
+                    <p>Current record: Rs.5,000</p>
+                    <div class="mini-progress">
+                        <div class="mni-fill" style="width:25%;"></div>
+                    </div>
+                </div>
+                <span class="reward xp">+20,000 XP</span>
+            </div>
+
+            <div class="achievement-card">
+                <div class="card-content">
+                    <h3>Maintain your streak for 100 days</h3>
+                    <p>Current record: 4 days</p>
+                    <div class="mini-progress">
+                        <div class="mni-fill" style="width:4%;"></div>
+                    </div>
+                </div>
+                <span class="reward xp">+5000 XP</span>
+            </div>
+            <div class="achievement-card">
+                <div class="card-content">
+                    <h3>Log in for 30 days</h3>
+                    <p>current record:13 days</p>
+                    <div class="mini-progress">
+                        <div class="mni-fill" style="width:35%;"></div>
+                    </div>
+                </div>
+                <span class="reward xp">+2500 XP</span>
+            </div>
+            <div class="achievement-card">
+                <div class="card-content">
+                    <h3>save Rs.100,000</h3>
+                    <p>current record:Rs.5,000</p>
+                    <div class="mini-progress">
+                        <div class="mni-fill" style="width:5%;"></div>
+                    </div>
+                </div>
+                <span class="reward xp">+1000 XP</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+// UI Toggles & Panel Controls
+let coins = 2000;
+
+function buyItem(card, price, type, color){
+
+    // Already bought? Equip it instead.
+    if(card.classList.contains("owned")){
+        equipItem(type, color);
+        return;
+    }
+
+    if(coins < price){
+        alert("Not enough coins!");
+        return;
+    }
+
+    coins -= price;
+
+    document.getElementById("coinAmount").innerText = coins;
+
+    card.classList.add("owned");
+
+    const priceLabel = card.querySelector(".price");
+
+    priceLabel.innerHTML = "✔ Owned";
+    priceLabel.classList.add("owned");
+
+    // Automatically equip after purchase
+    equipItem(type, color);
+}
+function equipItem(type, color){
+
+    // Small character
+    const small = document.querySelector(".avatar-box .pixel-human");
+
+    // Large preview
+    const large = document.querySelector(".character-preview .pixel-human");
+
+    [small, large].forEach(character =>{
+
+        if(type=="top"){
+
+    character.style.setProperty("--shirtColor", color);
+     } 
+        if(type=="glasses"){
+
+    const g = character.querySelector(".glasses");
+
+    g.style.display = "flex";
+
+    const left = g.querySelector(".glass.left");
+    const right = g.querySelector(".glass.right");
+
+    left.className = "glass left";
+    right.className = "glass right";
+
+    if(color=="round"){
+
+        left.style.borderRadius="50%";
+        right.style.borderRadius="50%";
+
+        left.style.background="transparent";
+        right.style.background="transparent";
+    }
+
+    else if(color=="square"){
+
+        left.style.borderRadius="2px";
+        right.style.borderRadius="2px";
+
+        left.style.background="transparent";
+        right.style.background="transparent";
+    }
+
+    else if(color=="sunglasses"){
+
+        left.style.borderRadius="50%";
+        right.style.borderRadius="50%";
+
+        left.style.background="#222";
+        right.style.background="#222";
+    }
+
+    left.style.borderColor="#111";
+    right.style.borderColor="#111";
+    g.querySelector(".bridge").style.background="#111";
+}      
+        if(type=="pants"){
+            character.querySelectorAll(".leg").forEach(leg=>{
+                leg.style.background = color;
+            });
+        }
+
+        if(type=="hair"){
+            character.querySelector(".hair").style.background = color;
+        }
+        if(type=="shoes"){
+
+    const shoes = character.querySelectorAll(".shoe");
+
+    shoes.forEach(shoe=>{
+        shoe.style.backgroundColor = color;
+    });
+
+}
+    });
+
+}
+function showAchievements(){
+    document.getElementById("achievements").style.display="block";
+    document.getElementById("milestones").style.display="none";
+    document.getElementById("achievementTab").classList.add("active");
+    document.getElementById("milestoneTab").classList.remove("active");
+}
+
+function showMilestones(){
+    document.getElementById("achievements").style.display="none";
+    document.getElementById("milestones").style.display="block";
+    document.getElementById("achievementTab").classList.remove("active");
+    document.getElementById("milestoneTab").classList.add("active");
+}
+
+function toggleCustomizer() {
+    const panel = document.getElementById("customizer-panel");
+    const isHidden = panel.style.display === "none";
+    panel.style.display = isHidden ? "block" : "none";
+}
+
+function removeGlasses(){
+
+    document.querySelectorAll(".glasses").forEach(g=>{
+        g.style.display="none";
+    });
+
+}
+function switchCategory(evt, category) {
+    document.querySelectorAll('.custom-tab').forEach(tab => tab.classList.remove('active'));
+    evt.currentTarget.classList.add('active');
+    document.querySelectorAll('.category-group').forEach(group => group.style.display = 'none');
+    document.getElementById('cat-' + category).style.display = 'grid';
+}
+</script>
+
+</body>
+</html>
