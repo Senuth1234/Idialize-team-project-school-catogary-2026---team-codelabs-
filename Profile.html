@@ -12,8 +12,6 @@
 <body>
 
 <div class="app">
-
-    <!-- Top Section -->
     <div class="top-bar">
 
         <div class="wallet-card">
@@ -33,7 +31,7 @@
 
             <div class="profile-middle">
                 <div class="player-meta">
-                    <div class="username">John Wick</div>
+                    <div class="username">Liam Carter</div>
                     <div class="level-display">Level 10</div>
                 </div>
                 <div class="xp-bar">
@@ -41,8 +39,6 @@
                 </div>
                 <div class="xp-values">12,500 XP / 25,000 XP</div>
             </div>
-
-            <!-- Pixel Art Avatar Profile Box -->
             <div class="avatar-box" id="small-avatar-container" onclick="toggleCustomizer()" title="Customize Character">
                 <div class="pixel-human">
 
@@ -83,9 +79,9 @@
 
     </div>
 
-    <!-- Character Customization Dropdown Panel -->
+
     <div id="customizer-panel" class="customizer-panel" style="display: none;">
-        <!-- Category Tabs -->
+
         <div class="custom-tabs">
 
 <button class="custom-tab active"
@@ -115,7 +111,7 @@ onclick="switchCategory(event,'shoes')">
 
 </div>
         <div class="custom-body">
-            <!-- Left Character Preview Container -->
+
             <div class="preview-area">
                 <div class="character-preview" id="preview-avatar-container">
                     <div class="pixel-human large"><div class="hair"></div>
@@ -161,10 +157,10 @@ onclick="switchCategory(event,'shoes')">
                 <span class="preview-label">Character Preview</span>
             </div>
 
-            <!-- Right Items Grid -->
+
             <div class="items-grid">
                 
-                <!-- HATS -->
+
                 <div id="cat-hair" class="category-group" style="display:none;">
 
     <div class="clothing-item"
@@ -192,31 +188,31 @@ onclick="switchCategory(event,'shoes')">
 
 </div>
 
-                <!-- GLASSES -->
+
                <div id="cat-glasses" class="category-group" style="display:none;">
 
-    <!-- None -->
+
     <div class="clothing-item owned"
          onclick="removeGlasses()">
         <div class="none">None</div>
         <span class="price owned">✔ Owned</span>
     </div>
 
-    <!-- Round -->
+
     <div class="clothing-item"
          onclick="buyItem(this,200,'glasses','round')">
         <div class="glasses-icon round"></div>
         <span class="price">200 🪙</span>
     </div>
 
-    <!-- Square -->
+
     <div class="clothing-item"
          onclick="buyItem(this,300,'glasses','square')">
         <div class="glasses-icon square"></div>
         <span class="price">300 🪙</span>
     </div>
 
-    <!-- Sunglasses -->
+
     <div class="clothing-item"
          onclick="buyItem(this,150,'glasses','sunglasses')">
         <div class="glasses-icon sunglasses"></div>
@@ -226,7 +222,7 @@ onclick="switchCategory(event,'shoes')">
 </div> 
 
 
-                <!-- PANTS -->
+
                 <div id="cat-pants" class="category-group" style="display:none;">
 
     <div class="clothing-item"
@@ -255,7 +251,7 @@ onclick="switchCategory(event,'shoes')">
 
 </div>
 
-                <!-- TOP -->
+
                 <div id="cat-tops" class="category-group" style="display:grid;">
 
   <div class="clothing-item"
@@ -285,7 +281,7 @@ onclick="switchCategory(event,'shoes')">
 
 </div>
 
-                <!-- SHOES -->
+
                 <div id="cat-shoes" class="category-group" style="display:none;">
 
     <div class="clothing-item"
@@ -318,13 +314,13 @@ onclick="switchCategory(event,'shoes')">
         </div>
     </div>
 
-    <!-- Tabs & Achievement Content -->
+
     <div class="tabs">
         <button class="tab achievement active" id="achievementTab" onclick="showAchievements()">Achievements</button>
         <button class="tab milestone" id="milestoneTab" onclick="showMilestones()">Milestones</button>
     </div>
 
-    <!-- ACHIEVEMENTS -->
+
     <div id="achievements">
         <div class="cards-grid">
             <div class="achievement-card completed">
@@ -371,7 +367,7 @@ onclick="switchCategory(event,'shoes')">
         </div>
     </div>
 
-    <!-- MILESTONES -->
+
     <div id="milestones" style="display:none;">
         <div class="cards-grid">
             <div class="achievement-card">
@@ -421,7 +417,7 @@ onclick="switchCategory(event,'shoes')">
 </div>
 
 <script>
-// UI Toggles & Panel Controls
+
 let coins = 2000;
 
 function buyItem(card, price, type, color){
@@ -448,15 +444,15 @@ function buyItem(card, price, type, color){
     priceLabel.innerHTML = "✔ Owned";
     priceLabel.classList.add("owned");
 
-    // Automatically equip after purchase
+
     equipItem(type, color);
 }
 function equipItem(type, color){
 
-    // Small character
+
     const small = document.querySelector(".avatar-box .pixel-human");
 
-    // Large preview
+
     const large = document.querySelector(".character-preview .pixel-human");
 
     [small, large].forEach(character =>{
