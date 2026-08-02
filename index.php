@@ -262,10 +262,61 @@ function getCategoryIcon($catName) {
             transition: background-color 0.3s ease, color 0.3s ease;
         }
 
-        .wrap {
-            max-width: 800px;
-            margin: 0 auto;
-        }
+            .wrap {
+               position: relative; 
+               max-width: 800px;
+               margin: 0 auto;
+               padding-top: 60px;
+            }
+            .profile-card {
+              position: absolute;
+              top: 0;
+              right: 0;
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              background-color: var(--pure-white);
+              border: 2px solid var(--main-dark);
+              border-radius: 16px;
+              padding: 6px 16px 6px 10px;
+              text-decoration: none;
+              color: var(--text-color);
+              transition: transform 0.1s ease;
+              z-index: 10;
+            }
+
+            .profile-card:hover {
+              opacity: 0.9;
+            }
+            .streak-circle {
+              background-color: #22c55e;
+              color: #ffffff;
+              width: 38px;
+              height: 38px;
+              border-radius: 50%;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font-size: 18px;
+              font-weight: bold;
+            }
+
+            .profile-info {
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              line-height: 1.2;
+            }
+            .profile-name {
+              font-size: 13px;
+              font-weight: bold;
+            }
+
+            .profile-level {
+              font-size: 12px;
+              color: #0ea5e9;
+              font-weight: 600;
+            }
 
         .top-bar {
             display: flex;
@@ -606,7 +657,13 @@ function getCategoryIcon($catName) {
 <body>
 
 <div class="wrap">
-
+    <a href="Profile.html" class="profile-card hide-on-print">
+        <div class="streak-circle">4</div>
+        <div class="profile-info">
+            <span class="profile-name">Liam Carter</span>
+            <span class="profile-level">Level<br>10</span>
+        </div>
+    </a>
     <div class="top-bar">
         <h1>Money Manager</h1>
         <div class="btn-group">
