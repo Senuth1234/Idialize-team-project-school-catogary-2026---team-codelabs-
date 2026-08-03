@@ -268,6 +268,84 @@ function getCategoryIcon($catName) {
                margin: 0 auto;
                padding-top: 60px;
             }
+
+            /* --- Friends Pane Styles --- */
+            .friends-pane {
+                position: absolute;
+                left: -280px; 
+                top: 60px;
+                width: 250px;
+                z-index: 100;
+            }
+
+            .friends-header {
+                background-color: var(--pure-white);
+                color: var(--text-color);
+                border: 3px solid var(--main-dark);
+                border-radius: 12px; 
+                padding: 15px;
+                text-align: center;
+                font-size: 24px;
+                font-weight: bold;
+                cursor: pointer;
+                user-select: none;
+                position: relative;
+                z-index: 2;
+                transition: opacity 0.2s;
+            }
+
+            .friends-header:hover {
+                opacity: 0.9;
+            }
+
+            .friends-pane.expanded .friends-header {
+                border-bottom-left-radius: 0;
+                border-bottom-right-radius: 0;
+                border-bottom: none; 
+            }
+
+            .friends-content {
+                display: none; 
+                background-color: var(--pure-white);
+                border: 3px solid var(--main-dark);
+                border-top: none; 
+                border-bottom-left-radius: 24px;
+                border-bottom-right-radius: 24px;
+                padding: 15px;
+                position: relative;
+                z-index: 1;
+            }
+
+            .friends-pane.expanded .friends-content {
+                display: block;
+            }
+
+            .friend-item {
+                background-color: var(--pure-white);
+                color: var(--text-color);
+                border: 2px solid var(--main-dark);
+                border-radius: 10px;
+                padding: 12px;
+                margin-bottom: 12px;
+                font-weight: bold;
+                font-size: 16px;
+            }
+
+            .friend-item:last-child {
+                margin-bottom: 0;
+            }
+
+            @media (max-width: 1400px) {
+                .friends-pane {
+                    position: relative;
+                    left: 0;
+                    top: 0;
+                    width: 100%;
+                    margin-bottom: 20px;
+                }
+            }
+            /* --------------------------- */
+
             .profile-card {
               position: absolute;
               top: 0;
@@ -614,8 +692,6 @@ function getCategoryIcon($catName) {
             85% { opacity: 1; transform: translateY(0); }
             100% { opacity: 0; transform: translateY(-5px); pointer-events: none; }
         }
-
-        /* Print Specific Styles */
         @media print {
             body {
                 background: none !important;
@@ -626,7 +702,8 @@ function getCategoryIcon($catName) {
             .filter-tags,
             .fisward-bubble-container,
             .section-header a,
-            .hide-on-print {
+            .hide-on-print,
+            .friends-pane {
                 display: none !important;
             }
             .section-box, .stat-card, .salary-box {
@@ -657,6 +734,16 @@ function getCategoryIcon($catName) {
 <body>
 
 <div class="wrap">
+    <div class="friends-pane hide-on-print" id="friendsPane">
+        <div class="friends-header" onclick="toggleFriends()">Friends</div>
+        <div class="friends-content">
+            <div class="friend-item">Michael carter</div>
+            <div class="friend-item">Eric Storm</div>
+            <div class="friend-item">Connor Davenport</div>
+            <div class="friend-item">Edward Briggs</div>
+        </div>
+    </div>
+
     <a href="Profile.html" class="profile-card hide-on-print">
         <div class="streak-circle">4</div>
         <div class="profile-info">
@@ -862,14 +949,17 @@ function getCategoryIcon($catName) {
 </div>
 
 <script>
-    // Currency Switcher Logic
+    function toggleFriends() {
+        const pane = document.getElementById('friendsPane');
+        pane.classList.toggle('expanded');
+    }
+
     function changeCurrency(currencyCode) {
         const urlParams = new URLSearchParams(window.location.search);
         urlParams.set('currency', currencyCode);
         window.location.search = urlParams.toString();
     }
 
-    // Theme Switcher Logic
     function setTheme(theme) {
         document.documentElement.setAttribute('data-theme', theme);
         localStorage.setItem('theme', theme);
@@ -883,7 +973,6 @@ function getCategoryIcon($catName) {
             text.textContent = 'Dark';
         }
     }
-
     function toggleTheme() {
         const currentTheme = document.documentElement.getAttribute('data-theme');
         if (currentTheme === 'dark') {
@@ -892,11 +981,8 @@ function getCategoryIcon($catName) {
             setTheme('dark');
         }
     }
-
-    // Initialize theme from LocalStorage or system preference
     const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     setTheme(savedTheme);
-
     const ctx = document.getElementById('expenseChart').getContext('2d');
     new Chart(ctx, {
         type: 'pie',
@@ -924,7 +1010,6 @@ function getCategoryIcon($catName) {
             }
         }
     });
-
     const initDate = new Date().toDateString();
     setInterval(() => {
         if (new Date().toDateString() !== initDate) {
@@ -932,11 +1017,9 @@ function getCategoryIcon($catName) {
         }
     }, 60000);
 </script>
-
 <div class="fisward-bubble-container hide-on-print">
     <div class="speech-bubble">Try our AI agent Fisward</div>
     <?php include 'fisward-widget.php'; ?>
 </div>
-
 </body>
 </html>
