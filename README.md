@@ -66,3 +66,4 @@ Traditional budgeting tools are dry, tedious, and easy to abandon. **BudgetPal**
 ---
 
 **Ready to swing in to action with budget pal**
+follow us on facebook
